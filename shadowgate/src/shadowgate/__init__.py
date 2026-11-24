@@ -1,1 +1,1 @@
-from .main import main as main
+from shadowgate.main import main as main

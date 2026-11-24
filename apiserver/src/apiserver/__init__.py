@@ -1,1 +1,1 @@
-from .main import main as main
+from apiserver.main import main as main

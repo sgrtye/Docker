@@ -1,1 +1,1 @@
-from .main import main as main
+from template.main import main as main

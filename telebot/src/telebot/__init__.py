@@ -1,1 +1,1 @@
-from .main import main as main
+from telebot.main import main as main
