@@ -138,6 +138,7 @@ async def send_to_bark(title: str, message: str) -> None:
                     "title": title,
                     "body": message,
                     "group": "Novel",
+                    "ttl": 86400,
                 },
             )
 
