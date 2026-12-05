@@ -40,7 +40,7 @@ def get_mitce_config(request: Request, client: dict[str, str]) -> FileResponse |
     agents: list[str] = user_agent.split(" ")
 
     if "shadowrocket" in user_agent.lower() and os.path.exists(MITCE_SHADOWROCKET_PATH):
-        used_agent = "".join(
+        used_agent = " ".join(
             [agent for agent in agents if "shadowrocket" in agent.lower()]
         )
         logger.info(
@@ -59,7 +59,7 @@ def get_mitce_config(request: Request, client: dict[str, str]) -> FileResponse |
             with open(MITCE_CLASH_USERINFO_PATH, "r") as file:
                 user_info = file.read()
 
-        used_agent = "".join([agent for agent in agents if "clash" in agent.lower()])
+        used_agent = " ".join([agent for agent in agents if "clash" in agent.lower()])
         logger.info(
             f"{client['name']} accessed config.yaml using {used_agent} from {ip_address}"
         )
