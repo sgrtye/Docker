@@ -33,14 +33,15 @@ def get_static_config(file_name: str, client: dict[str, str]) -> FileResponse | 
 
 
 def get_mitce_config(request: Request, client: dict[str, str]) -> FileResponse | None:
-    user_agent = request.headers.get("user-agent", "Unknown").lower()
+    user_agent = request.headers.get("user-agent", "Unknown")
     ip_address = request.headers.get(
         "x-forwarded-for", request.client.host if request.client else "Unknown"
     )
+    agents: list[str] = user_agent.split(" ")
 
-    if "shadowrocket" in user_agent and os.path.exists(MITCE_SHADOWROCKET_PATH):
+    if "shadowrocket" in user_agent.lower() and os.path.exists(MITCE_SHADOWROCKET_PATH):
         logger.info(
-            f"{client['name']} accessed config.yaml using Shadowrocket from {ip_address}"
+            f"{client['name']} accessed config.yaml using {[agent for agent in agents if 'shadowrocket' in agent.lower()]} from {ip_address}"
         )
 
         return FileResponse(
@@ -49,14 +50,14 @@ def get_mitce_config(request: Request, client: dict[str, str]) -> FileResponse |
             filename="Mitce",
         )
 
-    if "clash" in user_agent and os.path.exists(MITCE_CLASH_PATH):
+    if "clash" in user_agent.lower() and os.path.exists(MITCE_CLASH_PATH):
         user_info: str = ""
         if os.path.exists(MITCE_CLASH_USERINFO_PATH):
             with open(MITCE_CLASH_USERINFO_PATH, "r") as file:
                 user_info = file.read()
 
         logger.info(
-            f"{client['name']} accessed config.yaml using Clash from {ip_address}"
+            f"{client['name']} accessed config.yaml using {[agent for agent in agents if 'clash' in agent.lower()]} from {ip_address}"
         )
 
         return FileResponse(
@@ -70,9 +71,9 @@ def get_mitce_config(request: Request, client: dict[str, str]) -> FileResponse |
             },
         )
 
-    if "sing-box" in user_agent and os.path.exists(MITCE_SING_BOX_PATH):
+    if "sing-box" in user_agent.lower() and os.path.exists(MITCE_SING_BOX_PATH):
         logger.info(
-            f"{client['name']} accessed config.yaml using Sing-Box from {ip_address}"
+            f"{client['name']} accessed config.yaml using {[agent for agent in agents if 'sing-box' in agent.lower()]} from {ip_address}"
         )
 
         return FileResponse(
