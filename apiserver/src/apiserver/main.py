@@ -27,18 +27,7 @@ console_handler.setFormatter(formatter)
 logger.addHandler(console_handler)
 logger.propagate = False
 
-sui_url: str | None = os.getenv("SUI_URL")
-sui_token: str | None = os.getenv("SUI_TOKEN")
 
-if sui_url is None or sui_token is None:
-    logger.critical("Environment variables not fulfilled")
-    raise SystemExit(1)
-else:
-    SUI_URL: str = sui_url
-    SUI_TOKEN: str = sui_token
-
-
-sui_status: dict[str, str] = {}
 stock_status: dict[str, str] = {}
 index_status: dict[str, str] = {}
 crypto_status: dict[str, str] = {}
@@ -63,7 +52,6 @@ MAPPING: dict[str, dict[str, str]] = {
     COMMODITIES: commodity_status,
 }
 
-sui_session = httpx.AsyncClient()
 tickers = yfinance.Tickers(f"{STOCKS} {INDICES} {CRYPTOS} {CURRENCIES} {COMMODITIES}")
 
 last_updated_time: float = time.time()
@@ -93,15 +81,6 @@ async def health_endpoint() -> JSONResponse:
             status_code=500,
             headers=NO_CACHE_HEADER,
         )
-
-
-@app.get("/sui")
-async def sui_endpoint() -> JSONResponse:
-    await update_sui_status()
-    return JSONResponse(
-        content=sui_status,
-        headers=NO_CACHE_HEADER,
-    )
 
 
 @app.get("/capital")
@@ -137,49 +116,6 @@ def format_bytes(bytes: int, decimal_place: int = 2) -> str:
     i: int = math.floor(math.log(bytes) / math.log(k))
 
     return format_number(bytes / math.pow(k, i), decimal_place) + " " + sizes[i]
-
-
-async def get_sui_json_response(path_suffix: str) -> dict:
-    return (
-        await sui_session.get(SUI_URL + path_suffix, headers={"token": SUI_TOKEN})
-    ).json()
-
-
-async def get_sui_status() -> dict[str, str]:
-    online: dict = await get_sui_json_response("/apiv2/onlines")
-    assert online["success"]
-    status: dict = await get_sui_json_response("/apiv2/status?r=net")
-    assert status["success"]
-
-    online_users: list[str] = online["obj"].get("user", [])
-    online_name: str = random.choice(online_users) if len(online_users) > 0 else "-"
-
-    info: dict[str, str] = {
-        # "speed": format_bytes(status["obj"]["net"]["up"])  + "/s",
-        "usage": format_bytes(status["obj"]["net"]["recv"]),
-        "online": (
-            f"{online_name} ({len(online_users)})"
-            if len(online_users) > 1
-            else online_name
-        ),
-    }
-    return info
-
-
-async def update_sui_status() -> None:
-    global sui_status
-    sui_status = {
-        # "speed": "-",
-        "usage": "-",
-        "online": "-",
-    }
-
-    try:
-        sui_status.update(await get_sui_status())
-
-    # Exception handled by displaying the above default values
-    except Exception as e:
-        logger.error(f"Error occurred while updating SUI status: {e!r}")
 
 
 def get_ticker_prices(symbol: str) -> tuple[float, float]:
