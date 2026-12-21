@@ -2,7 +2,6 @@ import asyncio
 import json
 import logging
 import os
-import re
 from datetime import datetime
 
 import docker
@@ -109,12 +108,16 @@ async def novel_update() -> list[str]:
     content: str = response.content.decode("utf-8")
     data_dict: dict[str, list[str]] = json.loads(content)
 
-    for name, (title, time, link) in data_dict.items():
-        title_match = re.search(r"[^\-－—–,:()\[\]，：（）【】]+", name)
-        name = title_match.group(0) if title_match else name
-        time = datetime.fromisoformat(time)
-        time = time.strftime("%b") + f"-{time.day}"
-        reply.append(f"{name} ({time}):\n{title[:15]}\n{link}")
+    for name, (title, updated_time, last_checked_time, link) in data_dict.items():
+        updated_time = datetime.fromisoformat(updated_time).strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
+        last_checked_time = datetime.fromisoformat(last_checked_time).strftime(
+            "%Y-%m-%d %H:%M:%S"
+        )
+        reply.append(
+            f"{name}\nUpdated at {updated_time}\nLast checked at {last_checked_time}\n{title}\n{link}"
+        )
 
     return reply
 
