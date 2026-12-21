@@ -25,3 +25,5 @@ updates:
       python-dependencies:
         patterns:
           - "*"
+        exclude-patterns:
+          - "uv-build" 
