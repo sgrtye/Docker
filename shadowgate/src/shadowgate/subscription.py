@@ -94,6 +94,14 @@ def get_mitce_config(request: Request, client: dict[str, str]) -> FileResponse |
     return None
 
 
+def get_temp_config(client: dict[str, str]) -> FileResponse | None:
+    if os.path.exists("/conf/Temp/servers.yaml"):
+        logger.info(f"{client['name']} accessed temp config file")
+        return FileResponse("/conf/Temp/servers.yaml")
+
+    return None
+
+
 def validate_config(
     request: Request, clients: list[dict[str, str]]
 ) -> FileResponse | None:
@@ -110,6 +118,10 @@ def validate_config(
         if (
             response := get_static_config(query_params.get("file", ""), client)
         ) is not None:
+            return response
+
+        # Provide temp config files
+        if (response := get_temp_config(client)) is not None:
             return response
 
         # Return mitce config by default for config.yaml requests
