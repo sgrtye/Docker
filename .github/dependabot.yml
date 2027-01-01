@@ -14,7 +14,7 @@ updates:
 
   - package-ecosystem: "uv"
     directories:
-      - "apiserver"
+      - "yfserver"
       - "novel"
       - "shadowgate"
       - "telebot"
@@ -25,5 +25,5 @@ updates:
       python-dependencies:
         patterns:
           - "*"
-        exclude-patterns:
-          - "uv-build" 
+        # exclude-patterns:
+        #   - "uv-build" 
