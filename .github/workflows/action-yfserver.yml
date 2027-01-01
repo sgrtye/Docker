@@ -1,13 +1,13 @@
-name: APIServer build
+name: YFServer build
 
 on:
   push:
     paths:
-      - "apiserver/**"
+      - "yfserver/**"
   workflow_dispatch:
 
 jobs:
-  apiserver:
+  yfserver:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -18,6 +18,6 @@ jobs:
         uses: ./.github/actions/Docker
         with:
           REGISTRY_PASSWORD: ${{ secrets.DOCKER_HUB_TOKEN }}
-          DOCKER_BUILD_NAME: "apiserver"
-          DOCKER_BUILD_PATH: "./apiserver"
+          DOCKER_BUILD_NAME: "yfserver"
+          DOCKER_BUILD_PATH: "./yfserver"
           DOCKER_BUILD_TAG: ${{ github.ref_name == 'main' && 'latest' || 'dev' }}

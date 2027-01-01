@@ -1,0 +1,1 @@
+from yfserver.main import main as main

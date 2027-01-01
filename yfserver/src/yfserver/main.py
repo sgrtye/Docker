@@ -4,11 +4,9 @@ import logging
 import math
 import os
 import platform
-import random
 import signal
 import time
 
-import httpx
 import numpy
 import pandas
 import yfinance
@@ -40,7 +38,7 @@ STOCKS: str = "AAPL GOOG NVDA TSLA"
 INDICES: str = "^IXIC ^GSPC 000001.SS ^HSI"
 CRYPTOS: str = "BTC-USD ETH-USD"
 CURRENCIES: str = "GBPCNY=X EURCNY=X CNY=X CADCNY=X"
-COMMODITIES: str = "GC=F CL=F"
+COMMODITIES: str = ""
 
 CACHE_PATH: str = "/cache/cache.json"
 
