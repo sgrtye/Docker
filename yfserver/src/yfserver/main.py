@@ -155,7 +155,7 @@ def get_info_by_ticker(tickers: str) -> dict[str, str]:
                 f"Error {e!r} occurred on line {e.__traceback__.tb_lineno if e.__traceback__ else '-1'}"
             )
 
-    if info:
+    if len(info) < len(ticker_list):
         global last_updated_time
         last_updated_time = time.time()
 
