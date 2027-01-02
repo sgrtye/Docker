@@ -143,17 +143,18 @@ def get_info_by_ticker(tickers: str) -> dict[str, str]:
     info: dict[str, str] = {}
     ticker_list: list[str] = tickers.split(" ")
 
-    for ticker in ticker_list:
-        try:
-            price, old_price = get_ticker_prices(ticker)
-            trend: float = ((price - old_price) / old_price) * 100
-            info[ticker] = format_number(price)
-            info[ticker + TREND_ENDING] = format_number(trend)
+    if ticker_list != [""]:
+        for ticker in ticker_list:
+            try:
+                price, old_price = get_ticker_prices(ticker)
+                trend: float = ((price - old_price) / old_price) * 100
+                info[ticker] = format_number(price)
+                info[ticker + TREND_ENDING] = format_number(trend)
 
-        except Exception as e:
-            logger.error(
-                f"Error {e!r} occurred on line {e.__traceback__.tb_lineno if e.__traceback__ else '-1'}"
-            )
+            except Exception as e:
+                logger.error(
+                    f"Error {e!r} occurred on line {e.__traceback__.tb_lineno if e.__traceback__ else '-1'}"
+                )
 
     if len(info) < len(ticker_list):
         global last_updated_time
