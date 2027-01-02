@@ -1,7 +1,7 @@
 import logging
 import os
 
-from httpx import AsyncClient, Response
+from httpx2 import AsyncClient, Response
 
 from shadowgate.constants import (
     MITCE_CLASH_PATH,

@@ -5,7 +5,7 @@ from functools import partial
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from uvicorn import Config, Server
 
 REQUEST_METHODS = ["GET", "POST", "PUT", "DELETE", "PATCH"]

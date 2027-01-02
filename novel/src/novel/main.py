@@ -15,7 +15,7 @@ from apscheduler.events import EVENT_JOB_ERROR, EVENT_JOB_EXECUTED, JobExecution
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
-from httpx import AsyncClient, Timeout
+from httpx2 import AsyncClient, Timeout
 from selectolax.lexbor import LexborHTMLParser
 from uvicorn import Config, Server
 

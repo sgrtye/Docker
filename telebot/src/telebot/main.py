@@ -5,8 +5,8 @@ import os
 from datetime import datetime
 
 import docker
-import httpx
 from docker.models.containers import Container
+from httpx import AsyncClient
 from telegram import BotCommand, LinkPreviewOptions, Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
@@ -51,7 +51,7 @@ def default_encode(reply) -> str:
 
 
 async def container_usage() -> list[str]:
-    async with httpx.AsyncClient() as client:
+    async with AsyncClient() as client:
         response = await client.get(GLANCES_URL + "/api/5/containers")
 
     if response.status_code != 200:
@@ -97,7 +97,7 @@ async def container_usage() -> list[str]:
 
 
 async def novel_update() -> list[str]:
-    async with httpx.AsyncClient() as client:
+    async with AsyncClient() as client:
         response = await client.get(NOVEL_URL)
 
     if response.status_code != 200:

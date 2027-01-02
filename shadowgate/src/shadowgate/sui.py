@@ -1,13 +1,13 @@
 import logging
 
-import httpx
+from httpx2 import AsyncClient
 
 logger = logging.getLogger("my_app")
 
 
 SUI_URL: str = ""
 SUI_TOKEN: str = ""
-sui_session = httpx.AsyncClient()
+sui_session = AsyncClient()
 
 
 def set_credentials(
@@ -24,9 +24,7 @@ def set_credentials(
 
 async def get_load_json() -> dict:
     response = (
-        await httpx.AsyncClient().get(
-            f"{SUI_URL}/apiv2/load", headers={"token": SUI_TOKEN}
-        )
+        await sui_session.get(f"{SUI_URL}/apiv2/load", headers={"token": SUI_TOKEN})
     ).json()
 
     assert response["success"]
@@ -35,7 +33,7 @@ async def get_load_json() -> dict:
 
 async def get_inbounds_json(ids: list[int]) -> dict:
     response = (
-        await httpx.AsyncClient().get(
+        await sui_session.get(
             f"{SUI_URL}/apiv2/inbounds?id={','.join(map(str, ids))}",
             headers={"token": SUI_TOKEN},
         )
@@ -47,7 +45,7 @@ async def get_inbounds_json(ids: list[int]) -> dict:
 
 async def get_clients_json(ids: list[int]) -> dict:
     response = (
-        await httpx.AsyncClient().get(
+        await sui_session.get(
             f"{SUI_URL}/apiv2/clients?id={','.join(map(str, ids))}",
             headers={"token": SUI_TOKEN},
         )
